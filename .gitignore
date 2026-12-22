@@ -1,3 +1,4 @@
+
 # Miscellaneous
 *.class
 *.log
@@ -18,9 +19,8 @@ migrate_working_dir/
 *.iws
 .idea/
 
-# The .vscode folder contains launch configuration and tasks you configure in
-# VS Code which you may wish to be included in version control, so this line
-# is commented out by default.
+# VS Code
+# Uncomment if you don't want to track VS Code settings
 #.vscode/
 
 # Flutter/Dart/Pub related
@@ -39,7 +39,33 @@ app.*.symbols
 # Obfuscation related
 app.*.map.json
 
-# Android Studio will place build artifacts here
+# Android Studio build artifacts
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Android CI/CD signing files
+android/key.properties
+android/app/key.properties
+android/app/upload-keystore.jks
+
+# Never commit signing keys or certificates
+*.jks
+*.keystore
+*.pem
+
+# Android local configuration
+local.properties
+
+# Google Play service account credentials
+*service-account*.json
+google-play-service-account.json
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Kotlin Gradle cache
+android/.kotlin/
+**/.kotlin/
