@@ -16,7 +16,7 @@ if (keystorePropertiesFile.exists()) {
 }
 
 android {
-    namespace = "com.example.demo_app"
+    namespace = "com.yashrathod.fluttercicddemo"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -30,7 +30,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.example.demo_app"
+        applicationId = "com.yashrathod.fluttercicddemo"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -44,9 +44,21 @@ android {
             storePassword = keystoreProperties["storePassword"] as String?
 
             val keyFile = keystoreProperties["storeFile"] as String?
-            if (!keyFile.isNullOrBlank()) {
-                storeFile = file(keyFile)
+
+            require(!keyAlias.isNullOrBlank()) {
+                "Missing keyAlias in key.properties"
             }
+            require(!keyPassword.isNullOrBlank()) {
+                "Missing keyPassword in key.properties"
+            }
+            require(!storePassword.isNullOrBlank()) {
+                "Missing storePassword in key.properties"
+            }
+            require(!keyFile.isNullOrBlank()) {
+                "Missing storeFile in key.properties"
+            }
+
+            storeFile = file(keyFile!!)
         }
     }
 
